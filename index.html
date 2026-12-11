@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keerthika Rajendran | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#0e0a1e;color:#fff;font:300 17px/1.6 Outfit,sans-serif}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:28px;padding:10px 28px;border-radius:99px;background:#ffffff1f;border:1px solid #ffffff40;backdrop-filter:blur(20px)}
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.intro{position:absolute;left:5vw;bottom:6vh;max-width:340px;text-shadow:0 2px 14px #0008}
+h1{font:700 clamp(3.4rem,7vw,6rem)/1.1 'Dancing Script',cursive}
+.buttons{display:flex;gap:12px;margin-top:20px;text-shadow:none}
+.btn{padding:10px 24px;border-radius:99px;border:1px solid #fff;font-weight:600;background:#ffffff1f}
+.btn.solid{background:#fff;color:#2a1b52}
+section{max-width:860px;margin:auto;padding:90px 24px}
+h2{font:700 3rem 'Dancing Script',cursive;margin-bottom:18px}
+article{padding:22px 0;border-top:1px solid #ffffff40}
+h3{font-weight:600}
+#dot,#ring{position:fixed;left:0;top:0;border-radius:50%;pointer-events:none;z-index:9;display:none}
+#dot{width:8px;height:8px;margin:-4px;background:#fff;box-shadow:0 0 12px #fff}
+#ring{width:36px;height:36px;margin:-18px;border:1px solid #fff9;transition:scale .2s}
+#ring.big{scale:1.6}
+@media(max-width:700px){.intro{left:20px;right:20px;bottom:24px}.hero::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#0e0a1ee6)}.intro{z-index:2}}
+@media(pointer:fine){#dot,#ring{display:block}}
+
+body{background:#0e0a1e}
+.hero::before{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,#0e0a1e);z-index:1;pointer-events:none}
+.intro{z-index:2}
+.intro>*{animation:rise .8s both}.intro>:nth-child(2){animation-delay:.12s}.intro>:nth-child(3){animation-delay:.24s}.intro>:nth-child(4){animation-delay:.36s}
+@keyframes rise{from{opacity:0;translate:0 18px}}
+section{max-width:1040px}
+h2{color:#ff8a80}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.grid article{padding:26px;border:1px solid #ffffff1f;border-radius:18px;background:#ffffff0a;transition:translate .25s,border-color .25s}
+.grid article:hover{translate:0 -6px;border-color:#ff8a80}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0 24px}
+.chips li{padding:4px 14px;border-radius:99px;background:#ff8a8022;font-size:.9rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px}
+.line{list-style:none;border-left:2px solid #ff8a8066}
+.line li{position:relative;padding:0 0 26px 22px}
+.line li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:#ff8a80}
+button.btn{color:#fff;font:600 1rem Outfit,sans-serif;cursor:pointer}
+#contact .buttons{flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.intro>*{animation:none}html{scroll-behavior:auto}}
+
+section{position:relative;overflow:hidden;max-width:none;padding:100px max(24px,calc((100% - 992px)/2))}
+#work{background:radial-gradient(circle at 15% 10%,#25406e,transparent 50%),#0b1020}
+#about{background-color:#150d24;background-image:radial-gradient(#ffffff1c 1px,transparent 1px);background-size:26px 26px}
+#contact{text-align:center;background:radial-gradient(circle at 50% 110%,#a5192a,transparent 65%),#12080b}
+#contact .buttons{justify-content:center}
+h2{background:linear-gradient(90deg,#ff8a80,#ffd180,#b388ff);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+#contact h2{margin-inline:auto}
+.icon{font-size:2.6rem;margin-bottom:10px}
+section::before,section::after{position:absolute;font-size:4rem;color:#ffffff24;animation:float 6s ease-in-out infinite alternate;pointer-events:none}
+section::before{content:"✦";top:60px;right:7%}
+section::after{content:"</>";bottom:30px;left:4%;animation-delay:-3s}
+@keyframes float{to{translate:0 -22px;rotate:14deg}}
+@media(prefers-reduced-motion:reduce){section::before,section::after{animation:none}}
+
+.float{position:absolute;z-index:1;font-size:clamp(1.8rem,3.5vw,3.2rem);animation:float 4s ease-in-out infinite alternate;pointer-events:none}
+.type{font-size:1.25rem;font-weight:600;color:#ffd180;min-height:2em}
+.marquee{overflow:hidden;white-space:nowrap;padding:16px 0;background:linear-gradient(90deg,#ff5f8f,#8e5bff,#2bb6ff);font-weight:600;font-size:1.2rem}
+.marquee div{display:inline-block;animation:slide 25s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+.hide{opacity:0;transform:translateY(40px)}
+.grid article,.line li{transition:opacity .7s,transform .7s,translate .25s,border-color .25s}
+.grid article:hover{box-shadow:0 0 35px #8e5bff88}
+@media(prefers-reduced-motion:reduce){.float,.marquee div{animation:none}}
+</style>
+</head>
+<body>
+<nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<header class="hero">
+  <canvas id="c" role="img" aria-label="3D character of Keerthika looking toward your cursor"></canvas>
+  <span class="float" aria-hidden="true" style="left:12%;top:22%;animation-delay:-0s">💻</span><span class="float" aria-hidden="true" style="left:24%;top:45%;animation-delay:-1s">✨</span><span class="float" aria-hidden="true" style="left:82%;top:24%;animation-delay:-2s">🤖</span><span class="float" aria-hidden="true" style="left:88%;top:52%;animation-delay:-3s">🐍</span><span class="float" aria-hidden="true" style="left:73%;top:70%;animation-delay:-1.5s">💡</span>
+<div class="intro">
+    <p>👋 Hi, I'm</p>
+    <h1>Keerthika</h1>
+<p class="type" id="type">Python learner 🐍</p>
+    <p>MCA graduate and fresher, open to any entry-level role. I've built projects with Python, machine learning, Java and the web.</p>
+    <div class="buttons"><a class="btn solid" href="resume.pdf" download>Resume ↓</a><a class="btn" href="#contact">Let's talk</a></div>
+  </div>
+</header>
+<div class="marquee" aria-hidden="true"><div>🐍 Python ✦ 🤖 Machine Learning ✦ ☕ Java ✦ 🌐 Web Development ✦ 🗄️ MySQL ✦ 📊 Data Cleaning ✦ 🐍 Python ✦ 🤖 Machine Learning ✦ ☕ Java ✦ 🌐 Web Development ✦ 🗄️ MySQL ✦ 📊 Data Cleaning ✦ 🐍 Python ✦ 🤖 Machine Learning ✦ ☕ Java ✦ 🌐 Web Development ✦ 🗄️ MySQL ✦ 📊 Data Cleaning ✦ 🐍 Python ✦ 🤖 Machine Learning ✦ ☕ Java ✦ 🌐 Web Development ✦ 🗄️ MySQL ✦ 📊 Data Cleaning ✦ </div></div>
+<main>
+<section id="work">
+<h2><span style="color:#fff">🚀</span> Work</h2>
+<div class="grid">
+<article><div class="icon" aria-hidden="true">🌱</div><h3>Soil Analysis and Fertilizer Prediction</h3><ul class="chips"><li>Python</li><li>XGBoost</li><li>Random Forest</li></ul><p>Predicts suitable crops, fertilizer and yield, with a GUI showing tables and graphs.</p></article>
+<article><div class="icon" aria-hidden="true">🕵️‍♀️</div><h3>Fake Internship and Job Detection</h3><ul class="chips"><li>Machine learning</li><li>Classification</li><li>Preprocessing</li></ul><p>A classification model that detects fraudulent job postings.</p></article>
+<article><div class="icon" aria-hidden="true">🌐</div><h3>Web Page Recommendation System</h3><ul class="chips"><li>Java</li><li>MySQL</li><li>Web mining</li></ul><p>Uses web usage mining, semantic clustering and user profiling.</p></article>
+</div>
+</section>
+<section id="about">
+<h2><span style="color:#fff">🛠️</span> Skills</h2>
+<ul class="chips"><li>Python</li><li>Java</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>WordPress</li><li>MySQL</li><li>SQL</li><li>XGBoost</li><li>Random Forest</li><li>Data cleaning</li><li>Jupyter</li><li>VS Code</li><li>MS Excel</li></ul><div class="cols"><div><h2><span style="color:#fff">🎓</span> Education</h2><ul class="line"><li><h3>MCA, Periyar University</h3><p>2024–2026, 81%</p></li><li><h3>BCA, Padmavani Arts &amp; Science College</h3><p>2021–2024, 81%</p></li></ul><h2><span style="color:#fff">🏅</span> Certifications</h2><ul class="line"><li><h3>The Joy of Computing using Python</h3><p>NPTEL, Elite</p></li><li><h3>AI Data Quality Analyst</h3><p>NASSCOM</p></li></ul></div><div><h2><span style="color:#fff">💼</span> Internships</h2><ul class="line"><li><h3>Artificial Intelligence Intern</h3><p>Codec Technologies. A 3-month internship on AI concepts and applications.</p></li><li><h3>Full Stack Development Intern</h3><p>Artifai Tech. Built web apps with HTML, CSS, JavaScript and Python.</p></li><li><h3>Web Development Intern</h3><p>IPCS Global, Salem. WordPress and website customization.</p></li></ul></div></div>
+</section>
+<section id="contact">
+<h2><span style="color:#fff">🤝</span> Let's work together</h2>
+<p>📍 I'm based in Salem, Tamil Nadu, and open to any entry-level role.</p>
+<div class="buttons"><a class="btn solid" href="mailto:keerthikarajendran91@gmail.com">✉️ Email me</a><button class="btn" id="copy">📋 Copy email</button></div>
+</section>
+</main>
+<div id="ring"></div><div id="dot"></div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),dot=document.getElementById('dot'),ring=document.getElementById('ring');
+const load=n=>{const i=new Image();i.onload=()=>shown=null;i.src=`frames/${n}.webp?v=2`;return i};
+let shown=null;
+const center=load('center'),frames={};
+for(let n=10;n<=78;n++)frames[n]=load(n);
+// [screen angle in degrees, video frame]: 0 = right, 90 = down
+const keys=[[-90,14],[-45,31],[0,40],[45,47],[90,52],[135,59],[180,66],[225,74]];
+const FX=.455,FY=.3; // face position inside the video
+let mx=null,my=null,angle=-90,rx=0,ry=0,box;
+function frameFor(a){
+  a=((a+90)%360+360)%360-90;
+  for(let i=0;i<keys.length-1;i++){
+    const [a0,f0]=keys[i],[a1,f1]=keys[i+1];
+    if(a<=a1)return Math.round(f0+(f1-f0)*(a-a0)/(a1-a0));
+  }
+  return a<247?74:14; // the video has no turn from upper-left to up
+}
+function resize(){
+  const d=Math.min(devicePixelRatio,2),w=c.clientWidth,h=c.clientHeight;
+  c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);
+  const s=Math.max(w/1280,h/720),iw=1280*s,ih=720*s;
+  box=[Math.min(0,Math.max(w-iw,w/2-iw*(w<700?FX:.5))),(h-ih)/2,iw,ih];shown=null;
+}
+addEventListener('resize',resize);resize();
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;ring.classList.toggle('big',!!e.target.closest('a,button'))});
+addEventListener('pointerdown',e=>{mx=e.clientX;my=e.clientY});
+addEventListener('pointerup',e=>{if(e.pointerType==='touch')mx=null});
+addEventListener('pointercancel',()=>mx=null);
+(function tick(){
+  let img=center;
+  if(mx!==null){
+    const r=c.getBoundingClientRect(),dx=mx-(r.left+box[0]+box[2]*FX),dy=my-(r.top+box[1]+box[3]*FY);
+    if(Math.hypot(dx,dy)>Math.min(innerWidth,innerHeight)*.12){
+      const target=Math.atan2(dy,dx)*180/Math.PI;
+      angle+=(((target-angle)%360+540)%360-180)*.26;
+      img=frames[frameFor(angle)];
+    }
+    rx+=(mx-rx)*.18;ry+=(my-ry)*.18;
+    dot.style.transform=`translate(${mx}px,${my}px)`;ring.style.transform=`translate(${rx}px,${ry}px)`;
+  }
+  if(img!==shown&&img.complete&&img.naturalWidth){x.drawImage(img,...box);shown=img}
+  requestAnimationFrame(tick);
+})();
+const copy=document.getElementById('copy');
+copy.onclick=()=>navigator.clipboard.writeText('keerthikarajendran91@gmail.com').then(()=>copy.textContent='Copied',()=>copy.textContent='keerthikarajendran91@gmail.com');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!still){
+  const words=['Python developer 🐍','Machine learning enthusiast 🤖','Web developer 🌐','Open to entry-level roles 🚀'].map(w=>Array.from(w)),el=document.getElementById('type');
+  let w=0,n=0,step=1;
+  (function type(){
+    n+=step;el.textContent=words[w].slice(0,n).join('');
+    let wait=step>0?80:35;
+    if(n===words[w].length){step=-1;wait=1400}
+    else if(n===0){step=1;w=(w+1)%words.length}
+    setTimeout(type,wait);
+  })();
+  const seen=new IntersectionObserver(list=>list.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('hide');seen.unobserve(e.target)}}));
+  document.querySelectorAll('.grid article,.line li').forEach(e=>{e.classList.add('hide');seen.observe(e)});
+}
+</script>
+</body>
+</html>
